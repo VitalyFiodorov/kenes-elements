@@ -1,7 +1,7 @@
 === Kenes Elements ===
 Requires at least: 6.2
 Requires PHP: 7.4
-Version: 1.2.1
+Version: 1.2.2
 
 Native Elementor widget for speaker cards.
 
@@ -19,6 +19,14 @@ Installation:
 3. In Elementor find "Speaker Card" under Kenes Elements.
 
 Updates are offered in WordPress for stable GitHub Releases that include Kenes-Elements.zip.
+
+Multisite:
+- Install and update through Network Admin.
+- Activate Kenes Elements network-wide or on individual sites.
+- Widgets are available on sites where Elementor is also active.
+
+1.2.2:
+- Load widgets when Elementor is ready, independent of network and site plugin load order.
 
 1.2.1:
 - Test release for the GitHub-to-WordPress update flow.

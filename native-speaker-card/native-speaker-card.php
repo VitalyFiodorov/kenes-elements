@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Kenes Elements
  * Description: Kenes Elements widgets for Elementor, including Speaker Card.
- * Version: 1.2.1
+ * Version: 1.2.2
  * Requires at least: 6.2
  * Requires PHP: 7.4
  * Update URI: https://github.com/VitalyFiodorov/kenes-elements
@@ -13,18 +13,18 @@
 if ( ! defined( 'ABSPATH' ) ) { exit; }
 
 final class NSC_Elementor_Plugin {
-    const VERSION = '1.2.1';
+    const VERSION = '1.2.2';
 
     public function __construct() {
-        add_action( 'plugins_loaded', [ $this, 'init' ] );
+        if ( did_action( 'elementor/loaded' ) ) {
+            $this->init();
+        } else {
+            add_action( 'elementor/loaded', [ $this, 'init' ] );
+        }
+        add_action( 'admin_notices', [ $this, 'missing_elementor_notice' ] );
     }
 
     public function init() {
-        if ( ! did_action( 'elementor/loaded' ) ) {
-            add_action( 'admin_notices', [ $this, 'missing_elementor_notice' ] );
-            return;
-        }
-
         add_action( 'elementor/elements/categories_registered', [ $this, 'register_category' ] );
         add_action( 'elementor/widgets/register', [ $this, 'register_widgets' ] );
         add_action( 'wp_enqueue_scripts', [ $this, 'register_assets' ] );
@@ -55,8 +55,8 @@ final class NSC_Elementor_Plugin {
     }
 
     public function missing_elementor_notice() {
-        if ( ! current_user_can( 'activate_plugins' ) ) { return; }
-        echo '<div class="notice notice-warning"><p>' . esc_html__( 'Native Speaker Card requires Elementor to be installed and activated.', 'native-speaker-card' ) . '</p></div>';
+        if ( did_action( 'elementor/loaded' ) || ! current_user_can( 'activate_plugins' ) ) { return; }
+        echo '<div class="notice notice-warning"><p>' . esc_html__( 'Kenes Elements requires Elementor to be active on this site.', 'native-speaker-card' ) . '</p></div>';
     }
 }
 
