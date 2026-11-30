@@ -120,6 +120,14 @@ class NSC_Speaker_Card_Widget extends Widget_Base {
         $this->add_responsive_control( 'icon_size', [ 'label' => 'Icon size', 'type' => Controls_Manager::SLIDER, 'range' => [ 'px' => [ 'min' => 12, 'max' => 50 ] ], 'default' => [ 'size' => 18 ], 'selectors' => [ '{{WRAPPER}} .nsc-action' => 'font-size: {{SIZE}}px;', '{{WRAPPER}} .nsc-action svg' => 'width: {{SIZE}}px; height: {{SIZE}}px;' ] ] );
         $this->add_responsive_control( 'flag_width', [ 'label' => 'Flag width', 'type' => Controls_Manager::SLIDER, 'range' => [ 'px' => [ 'min' => 20, 'max' => 120 ] ], 'default' => [ 'size' => 34 ], 'selectors' => [ '{{WRAPPER}} .nsc-flag' => 'width: {{SIZE}}px;' ] ] );
         $this->add_group_control( Group_Control_Border::get_type(), [ 'name' => 'flag_border', 'selector' => '{{WRAPPER}} .nsc-flag' ] );
+        $this->add_responsive_control( 'flag_border_radius', [
+            'label' => esc_html__( 'Flag Border Radius', 'native-speaker-card' ),
+            'type' => Controls_Manager::DIMENSIONS,
+            'size_units' => [ 'px', '%' ],
+            'selectors' => [
+                '{{WRAPPER}} .nsc-flag' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+            ],
+        ] );
         $this->end_controls_section();
 
         $this->start_controls_section( 'style_logo', [ 'label' => esc_html__( 'Company Logo', 'native-speaker-card' ), 'tab' => Controls_Manager::TAB_STYLE ] );
