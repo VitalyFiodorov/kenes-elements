@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Kenes Elements
  * Description: Kenes Elements widgets for Elementor, including Speaker Card.
- * Version: 1.2.0
+ * Version: 1.2.1
  * Requires at least: 6.2
  * Requires PHP: 7.4
  * Update URI: https://github.com/VitalyFiodorov/kenes-elements
@@ -13,7 +13,7 @@
 if ( ! defined( 'ABSPATH' ) ) { exit; }
 
 final class NSC_Elementor_Plugin {
-    const VERSION = '1.2.0';
+    const VERSION = '1.2.1';
 
     public function __construct() {
         add_action( 'plugins_loaded', [ $this, 'init' ] );
