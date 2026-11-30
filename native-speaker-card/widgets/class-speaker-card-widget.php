@@ -132,7 +132,7 @@ class NSC_Speaker_Card_Widget extends Widget_Base {
 
         $this->start_controls_section( 'style_logo', [ 'label' => esc_html__( 'Company Logo', 'native-speaker-card' ), 'tab' => Controls_Manager::TAB_STYLE ] );
         $this->add_responsive_control( 'logo_width', [ 'label' => 'Maximum width', 'type' => Controls_Manager::SLIDER, 'size_units' => [ 'px', '%' ], 'range' => [ 'px' => [ 'min' => 40, 'max' => 400 ], '%' => [ 'min' => 10, 'max' => 100 ] ], 'default' => [ 'size' => 75, 'unit' => '%' ], 'selectors' => [ '{{WRAPPER}} .nsc-company-logo' => 'max-width: {{SIZE}}{{UNIT}};' ] ] );
-        $this->add_responsive_control( 'logo_spacing', [ 'label' => 'Top spacing', 'type' => Controls_Manager::SLIDER, 'range' => [ 'px' => [ 'min' => 0, 'max' => 150 ] ], 'default' => [ 'size' => 60 ], 'selectors' => [ '{{WRAPPER}} .nsc-company' => 'margin-top: {{SIZE}}px;' ] ] );
+        $this->add_responsive_control( 'logo_spacing', [ 'label' => 'Top spacing', 'type' => Controls_Manager::SLIDER, 'range' => [ 'px' => [ 'min' => 0, 'max' => 150 ] ], 'default' => [ 'size' => 60 ], 'selectors' => [ '{{WRAPPER}} .nsc-company' => 'padding-top: {{SIZE}}px;' ] ] );
         $this->end_controls_section();
 
         $this->start_controls_section( 'style_popup', [ 'label' => esc_html__( 'Popup', 'native-speaker-card' ), 'tab' => Controls_Manager::TAB_STYLE ] );

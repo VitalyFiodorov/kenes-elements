@@ -51,3 +51,18 @@ body > .nsc-modal .nsc-modal-dialog{z-index:1}
     background: none;
     fill: var(--nsc-separator-color, #fff);
 }
+
+.elementor-widget-nsc-speaker-card,
+.elementor-widget-nsc-speaker-card > .elementor-widget-container {
+    display: flex;
+    flex-direction: column;
+}
+
+.elementor-widget-nsc-speaker-card > .elementor-widget-container,
+.elementor-widget-nsc-speaker-card .nsc-card {
+    flex: 1 0 auto;
+}
+
+.nsc-content > .nsc-company {
+    margin-top: auto;
+}

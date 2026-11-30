@@ -1,7 +1,7 @@
 === Kenes Elements ===
 Requires at least: 6.2
 Requires PHP: 7.4
-Version: 1.2.3
+Version: 1.2.4
 
 Native Elementor widget for speaker cards.
 
@@ -24,6 +24,9 @@ Multisite:
 - Install and update through Network Admin.
 - Activate Kenes Elements network-wide or on individual sites.
 - Widgets are available on sites where Elementor is also active.
+
+1.2.4:
+- Bottom-aligned company logos in Speaker Cards that share a stretched Elementor row.
 
 1.2.3:
 - Added responsive Flag Border Radius to the Icons & Flag style section.
