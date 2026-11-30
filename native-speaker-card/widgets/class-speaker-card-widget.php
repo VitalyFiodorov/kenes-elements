@@ -81,7 +81,21 @@ class NSC_Speaker_Card_Widget extends Widget_Base {
 
         $this->start_controls_section( 'style_photo', [ 'label' => esc_html__( 'Photo', 'native-speaker-card' ), 'tab' => Controls_Manager::TAB_STYLE ] );
         $this->add_responsive_control( 'photo_height', [ 'label' => 'Height', 'type' => Controls_Manager::SLIDER, 'size_units' => [ 'px', 'vw' ], 'range' => [ 'px' => [ 'min' => 180, 'max' => 600 ] ], 'default' => [ 'size' => 260, 'unit' => 'px' ], 'selectors' => [ '{{WRAPPER}} .nsc-photo-wrap' => 'height: {{SIZE}}{{UNIT}};' ] ] );
-        $this->add_control( 'photo_position', [ 'label' => 'Object position', 'type' => Controls_Manager::SELECT, 'default' => 'center center', 'options' => [ 'center center' => 'Center', 'center top' => 'Top', 'center bottom' => 'Bottom', 'left center' => 'Left', 'right center' => 'Right' ], 'selectors' => [ '{{WRAPPER}} .nsc-photo' => 'object-position: {{VALUE}};' ] ] );
+        $this->add_control( 'photo_object_fit', [
+            'label' => esc_html__( 'Object Fit', 'native-speaker-card' ),
+            'type' => Controls_Manager::SELECT,
+            'default' => 'cover',
+            'options' => [
+                'cover' => 'Cover',
+                'contain' => 'Contain',
+                'fill' => 'Fill',
+                'none' => 'None',
+                'scale-down' => 'Scale Down',
+            ],
+            'selectors' => [
+                '{{WRAPPER}} .nsc-photo-wrap' => '--nsc-photo-object-fit: {{VALUE}};',
+            ],
+        ] );
         $this->add_control( 'photo_separator_heading', [ 'label' => esc_html__( 'Bottom Separator', 'native-speaker-card' ), 'type' => Controls_Manager::HEADING, 'separator' => 'before' ] );
         $this->add_control( 'photo_separator_style', [
             'label' => esc_html__( 'Style', 'native-speaker-card' ),

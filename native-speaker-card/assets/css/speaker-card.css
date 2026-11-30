@@ -66,3 +66,10 @@ body > .nsc-modal .nsc-modal-dialog{z-index:1}
 .nsc-content > .nsc-company {
     margin-top: auto;
 }
+
+.elementor-widget-nsc-speaker-card .nsc-photo-wrap > img.nsc-photo {
+    width: 100%;
+    height: 100%;
+    object-fit: var(--nsc-photo-object-fit, cover);
+    object-position: center;
+}
